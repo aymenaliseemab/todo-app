@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TODO App</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 600px; margin: 40px auto; padding: 0 20px; }
+    h1 { color: #333; }
+    form { display: flex; gap: 10px; margin-bottom: 20px; }
+    input[type=text] { flex: 1; padding: 8px; border: 1px solid #ccc; border-radius: 4px; }
+    button, .btn { padding: 8px 16px; background: #007bff; color: white; border: none; border-radius: 4px; cursor: pointer; text-decoration: none; font-size: 14px; }
+    button:hover, .btn:hover { background: #0056b3; }
+    ul { list-style: none; padding: 0; }
+    li { display: flex; align-items: center; gap: 10px; padding: 10px; border: 1px solid #eee; margin-bottom: 8px; border-radius: 4px; }
+    li span { flex: 1; }
+    .done { text-decoration: line-through; color: #999; }
+    .complete-btn { background: #28a745; }
+    .delete-btn { background: #dc3545; }
+    nav { margin-bottom: 20px; }
+    nav a { margin-right: 15px; color: #007bff; }
+    #error-msg { color: red; }
+    #success-msg { color: green; }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="/" id="home-link">Home</a>
+    <a href="/login" id="login-link">Login</a>
+    <a href="/register" id="register-link">Register</a>
+  </nav>
+  <h1 id="main-heading">TODO List</h1>
+  <form action="/add" method="POST" id="add-form">
+    <input type="text" name="title" id="todo-input" placeholder="Enter new task..." required>
+    <button type="submit" id="add-btn">Add Task</button>
+  </form>
+  <ul id="todo-list">
+    {% for todo in todos %}
+    <li id="todo-{{ todo[0] }}">
+      <span class="{{ 'done' if todo[2] else '' }}">{{ todo[1] }}</span>
+      <a href="/complete/{{ todo[0] }}" class="btn complete-btn" id="complete-{{ todo[0] }}">Done</a>
+      <a href="/delete/{{ todo[0] }}" class="btn delete-btn" id="delete-{{ todo[0] }}">Delete</a>
+    </li>
+    {% endfor %}
+  </ul>
+</body>
+</html>
